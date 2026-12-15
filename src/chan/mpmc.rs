@@ -251,11 +251,10 @@ mod tests {
             assert!(res.is_err());
         });
         // Sends only after the receive above has timed out.
-        sleep(Duration::from_millis(300)).await;
+        handle.await.unwrap();
         test.chan_buf()
             .send_to_chan(key, data.clone(), None, None, false)
             .await
             .unwrap();
-        handle.await.unwrap();
     }
 }
