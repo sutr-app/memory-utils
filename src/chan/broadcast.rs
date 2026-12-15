@@ -288,7 +288,9 @@ mod test {
         Ok(())
     }
 
-    #[tokio::test]
+    // Paused: the waits below are tokio timers only, so virtual time keeps their
+    // order and ratios without spending real time.
+    #[tokio::test(start_paused = true)]
     async fn test_receive_stream_from_chan_no_timeout() -> Result<()> {
         let chan = BroadcastChan::new(10);
         // Send a few messages into the channel.
@@ -326,7 +328,9 @@ mod test {
         Ok(())
     }
 
-    #[tokio::test]
+    // Paused: the waits below are tokio timers only, so virtual time keeps their
+    // order and ratios without spending real time.
+    #[tokio::test(start_paused = true)]
     async fn test_receive_stream_from_chan_with_timeout() -> Result<()> {
         let chan = BroadcastChan::new(10);
         // Send a few messages into the channel.
@@ -430,7 +434,9 @@ mod test {
         Ok(())
     }
 
-    #[tokio::test]
+    // Paused: the waits below are tokio timers only, so virtual time keeps their
+    // order and ratios without spending real time.
+    #[tokio::test(start_paused = true)]
     async fn test_receive_stream_from_chan_with_timeout2() -> Result<()> {
         let chan = BroadcastChan::new(10);
         // Spawn a receiver to ensure send returns true.

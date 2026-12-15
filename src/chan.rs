@@ -857,7 +857,7 @@ mod tests {
             ttl: Option<&Duration>,
         ) -> Result<bool> {
             let stream = futures::stream::iter(data).then(|item| async move {
-                tokio::time::sleep(Duration::from_millis(200)).await;
+                tokio::time::sleep(Duration::from_millis(10)).await;
                 // println!("===== send stream item: {:?}", item);
                 item
             });
