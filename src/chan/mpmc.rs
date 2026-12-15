@@ -206,7 +206,7 @@ mod tests {
                 .unwrap();
             assert_eq!(data_clone, recv_data);
         });
-        sleep(Duration::from_secs(1)).await;
+        sleep(Duration::from_millis(50)).await;
         test.chan_buf()
             .send_to_chan(key, data.clone(), None, None, false)
             .await
@@ -246,11 +246,12 @@ mod tests {
         let handle = tokio::spawn(async move {
             let res = test_clone
                 .chan_buf()
-                .receive_from_chan(key, Some(Duration::from_secs(1)), None)
+                .receive_from_chan(key, Some(Duration::from_millis(100)), None)
                 .await;
             assert!(res.is_err());
         });
-        sleep(Duration::from_secs(2)).await;
+        // Sends only after the receive above has timed out.
+        sleep(Duration::from_millis(300)).await;
         test.chan_buf()
             .send_to_chan(key, data.clone(), None, None, false)
             .await
